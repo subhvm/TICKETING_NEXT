@@ -35,10 +35,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
   callbacks: {
   async jwt({ token, user }) {
-    // runs on sign-in
     if (user) {
-      token.id = (user as any).id;
-      token.role = (user as any).role;
+      (token as any).id = (user as any).id;
+      (token as any).role = (user as any).role;
     }
     return token;
   },
